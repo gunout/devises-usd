@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronologie des monnaies mondiales — 1 USD ≈ — République française</title>
+<style>
+  :root {
+    --bleu: #000091;
+    --bleu-clair: #1e3a8a;
+    --blanc: #FFFFFF;
+    --rouge: #E1000F;
+    --gris: #f5f5f5;
+    --gris-fonce: #1a1a1a;
+    --bleu-pale: #e8eefc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Marianne", "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    background: #eef1f5;
+    color: var(--gris-fonce);
+  }
+  .bandeau-tricolore {
+    height: 6px;
+    background: linear-gradient(90deg, var(--bleu) 0%, var(--bleu) 33.33%, var(--blanc) 33.33%, var(--blanc) 66.66%, var(--rouge) 66.66%, var(--rouge) 100%);
+  }
+  .entete {
+    background: var(--blanc);
+    border-bottom: 1px solid #d0d5dd;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .bloc-marianne {
+    width: 76px; height: 76px;
+    border: 2px solid var(--bleu);
+    border-radius: 50%;
+    background: var(--blanc);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: var(--bleu);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    text-align: center; line-height: 1.2; flex-shrink: 0;
+  }
+  .entete-texte .republique { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--bleu); text-transform: uppercase; }
+  .entete-texte .devise { font-size: 12px; color: #555; letter-spacing: 1px; margin-top: 4px; }
+  .entete-texte .titre { font-size: 20px; font-weight: 700; color: var(--gris-fonce); margin-top: 8px; }
+  .contenu { padding: 28px 32px; max-width: 1400px; margin: 0 auto; }
+  .note {
+    background: var(--blanc); border-left: 5px solid var(--rouge);
+    padding: 14px 18px; margin-bottom: 20px;
+    font-size: 13px; line-height: 1.6;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .note strong { color: var(--bleu); }
+
+  /* ---- Frise chronologique ---- */
+  .frise-titre {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--bleu); font-weight: 700; margin: 0 0 8px 0;
+  }
+  .frise {
+    display: flex; gap: 3px; margin-bottom: 20px;
+    height: 54px;
+  }
+  .frise .seg {
+    border: none; cursor: pointer;
+    border-radius: 3px;
+    color: var(--blanc);
+    font-family: inherit;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 4px 6px;
+    min-width: 86px;
+    transition: transform .12s ease, filter .12s ease;
+    text-align: center;
+  }
+  .frise .seg:hover { filter: brightness(1.18); transform: translateY(-1px); }
+  .frise .seg.actif { outline: 3px solid var(--rouge); outline-offset: 1px; }
+  .frise .seg-label { font-size: 10.5px; font-weight: 700; line-height: 1.15; }
+  .frise .seg-count { font-size: 10px; opacity: .85; margin-top: 2px; }
+  .seg-e1 { background: #0b1f6b; }
+  .seg-e2 { background: #14328f; }
+  .seg-e3 { background: #1e4bb0; }
+  .seg-e4 { background: #2f66c9; }
+  .seg-e5 { background: #4a84dc; }
+  .seg-e6 { background: #6ba0e8; }
+
+  /* ---- Barre d'outils ---- */
+  .barre-outils {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .barre-outils input[type="text"] {
+    padding: 10px 14px; width: 320px; font-size: 14px;
+    border: 1px solid #b8c0cc; border-radius: 2px; background: var(--blanc);
+    font-family: inherit;
+  }
+  .barre-outils input[type="text"]:focus { outline: 2px solid var(--bleu); border-color: var(--bleu); }
+  .barre-outils select {
+    padding: 10px 12px; font-size: 13px; font-family: inherit;
+    border: 1px solid #b8c0cc; border-radius: 2px; background: var(--blanc);
+    cursor: pointer;
+  }
+  .barre-outils select:focus { outline: 2px solid var(--bleu); }
+  .groupe-outils { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .compteur { font-size: 12px; color: #555; }
+
+  /* ---- Table ---- */
+  table {
+    border-collapse: collapse; width: 100%; font-size: 13px;
+    background: var(--blanc); box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  th, td { border: 1px solid #d5dae2; padding: 8px 10px; text-align: left; }
+  th {
+    background: var(--bleu); color: var(--blanc);
+    position: sticky; top: 0; z-index: 2;
+    font-weight: 600; letter-spacing: 0.3px;
+  }
+  tr:nth-child(even) { background: var(--gris); }
+  tr:hover { background: var(--bleu-pale); }
+  .annee { width: 110px; white-space: nowrap; }
+  .badge {
+    display: inline-block; background: var(--bleu); color: var(--blanc);
+    font-weight: 700; font-size: 11.5px; letter-spacing: .5px;
+    padding: 3px 9px; border-radius: 999px;
+  }
+  .code {
+    font-family: "Consolas", "SFMono-Regular", monospace;
+    font-size: 12px; font-weight: 700; color: var(--bleu);
+    background: var(--bleu-pale); padding: 2px 6px; border-radius: 2px;
+  }
+  .taux { white-space: nowrap; font-weight: 600; }
+  .src { color: #667; font-size: 12px; }
+  .missing { color: #999; font-style: italic; font-weight: 400; }
+
+  /* ---- Lignes de groupe (ères) ---- */
+  tr.groupe td {
+    background: #dbe6fb !important;
+    color: var(--bleu);
+    font-weight: 700;
+    font-size: 12.5px;
+    letter-spacing: .4px;
+    border-top: 2px solid var(--bleu);
+    padding: 9px 12px;
+  }
+  tr.groupe:hover td { background: #dbe6fb !important; }
+  tr.groupe .gcount { font-weight: 500; color: #3a4a7a; margin-left: 8px; font-size: 11.5px; }
+
+  .vide {
+    text-align: center; padding: 28px; color: #777; font-style: italic;
+    background: var(--blanc);
+  }
+
+  .pied {
+    margin-top: 28px; background: var(--bleu); color: var(--blanc);
+    padding: 16px 32px; text-align: center; font-size: 12px; letter-spacing: 0.5px;
+  }
+  .pied .devise { font-weight: 700; letter-spacing: 2px; }
+  .pied .mention { margin-top: 6px; color: #cfd8ff; font-size: 11px; }
+
+  @media (max-width: 760px) {
+    .entete { flex-direction: column; align-items: flex-start; }
+    .barre-outils input[type="text"] { width: 100%; }
+    .frise { height: auto; flex-wrap: wrap; }
+    .frise .seg { flex: 1 1 120px; height: 54px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bandeau-tricolore"></div>
+
+<div class="entete">
+  <div class="bloc-marianne">Marianne<br>RF</div>
+  <div class="entete-texte">
+    <div class="republique">République française</div>
+    <div class="devise">Liberté · Égalité · Fraternité</div>
+    <div class="titre">Chronologie des monnaies mondiales — 1 USD ≈</div>
+  </div>
+</div>
+
+<div class="contenu">
+
+<div class="note">
+<strong>Avertissement :</strong> Les dates indiquées sont des <strong>dates approximatives d’apparition de la version moderne</strong> de chaque monnaie (création, réforme monétaire ou mise en circulation). Beaucoup de monnaies ont des ancêtres plus anciens. Les taux <strong>1 USD ≈</strong> sont des références provisoires de fin 2026, issues de sources officielles ou composites (Fed, FMI, BIS, AllRatesToday, Wise, banques centrales). Ils ne constituent pas une cotation en temps réel.
+</div>
+
+<div class="frise-titre">Frise chronologique — cliquez sur une ère pour filtrer</div>
+<div class="frise" id="frise"></div>
+
+<div class="barre-outils">
+  <input type="text" id="searchInput" placeholder="Rechercher une monnaie, un code ISO ou une année…">
+  <div class="groupe-outils">
+    <select id="tri">
+      <option value="asc">Chronologie ↑ (plus ancienne d’abord)</option>
+      <option value="desc">Chronologie ↓ (plus récente d’abord)</option>
+      <option value="az">Nom A → Z</option>
+      <option value="za">Nom Z → A</option>
+      <option value="code">Code ISO A → Z</option>
+    </select>
+    <button id="reset" style="padding:10px 14px;font-family:inherit;font-size:13px;border:1px solid #b8c0cc;background:#fff;cursor:pointer;border-radius:2px;">Réinitialiser</button>
+  </div>
+  <div class="compteur" id="compteur"></div>
+</div>
+
+<table id="monnaiesTable">
+<thead>
+<tr>
+  <th>Apparition</th>
+  <th>Monnaie</th>
+  <th>Code</th>
+  <th>1 USD ≈</th>
+  <th>Source / base</th>
+</tr>
+</thead>
+<tbody id="corps"></tbody>
+</table>
+
+</div>
+
+<div class="pied">
+  <div class="devise">RÉPUBLIQUE FRANÇAISE</div>
+  <div class="mention">Chronologie indicative — 1 USD ≈ taux de référence fin 2026 — Sources : Fed, FMI, BIS, AllRatesToday, Wise, banques centrales</div>
+</div>
+
+<script>
+/* ============================================================
+   DONNÉES : y = année approx. d'apparition, n = nom,
+   c = code ISO, r = 1 USD ≈, s = source
+   ============================================================ */
+const CURRENCIES = [
+  {y:1540, n:"Roupie indienne", c:"INR", r:"92,8534 INR", s:"AllRatesToday, 25/12/2026"},
+  {y:1694, n:"Livre sterling", c:"GBP", r:"0,7831 GBP", s:"AllRatesToday, 25/12/2026"},
+  {y:1810, n:"Peso colombien", c:"COP", r:"3414,19 COP", s:"AllRatesToday, 25/12/2026"},
+  {y:1813, n:"Gourde haïtienne", c:"HTG", r:"130,8377 HTG", s:"AllRatesToday, 25/12/2026"},
+  {y:1834, n:"Livre égyptienne", c:"EGP", r:"53,8908 EGP", s:"AllRatesToday, 25/12/2026"},
+  {y:1850, n:"Franc suisse", c:"CHF", r:"0,8652 CHF", s:"AllRatesToday, 25/12/2026"},
+  {y:1858, n:"Dollar canadien", c:"CAD", r:"1,4362 CAD", s:"AllRatesToday, 25/12/2026"},
+  {y:1863, n:"Dollar de Hong Kong", c:"HKD", r:"7,8370 HKD", s:"AllRatesToday, 25/12/2026"},
+  {y:1871, n:"Yen japonais", c:"JPY", r:"161,81 JPY", s:"AllRatesToday, 25/12/2026"},
+  {y:1873, n:"Couronne suédoise", c:"SEK", r:"10,5106 SEK", s:"AllRatesToday, 25/12/2026"},
+  {y:1875, n:"Couronne danoise", c:"DKK", r:"6,9959 DKK", s:"AllRatesToday, 25/12/2026"},
+  {y:1875, n:"Couronne norvégienne", c:"NOK", r:"9,5364 NOK", s:"Fed G.5, nov. 2026"},
+  {y:1876, n:"Roupie mauricienne", c:"MUR", r:"47,4307 MUR", s:"AllRatesToday, 25/12/2026"},
+  {y:1896, n:"Colon costaricien", c:"CRC", r:"443,3560 CRC", s:"AllRatesToday, 25/12/2026"},
+  {y:1897, n:"Baht thaïlandais", c:"THB", r:"34,0345 THB", s:"AllRatesToday, 25/12/2026"},
+  {y:1899, n:"Livre des Malouines", c:"FKP", r:"—", s:"Non listé (parité GBP probable)"},
+
+  {y:1904, n:"Balboa panaméen", c:"PAB", r:"1,0000 PAB", s:"Parité 1:1 avec USD"},
+  {y:1912, n:"Córdoba nicaraguayen", c:"NIO", r:"36,62 NIO", s:"IndexBox/IMF, sept. 2026"},
+  {y:1915, n:"Peso cubain", c:"CUP", r:"24,0000 CUP", s:"Wise/CADECA, 31/12/2026"},
+  {y:1919, n:"Livre syrienne", c:"SYP", r:"11 059,60 SYP", s:"Wise, 31/12/2026"},
+  {y:1925, n:"Quetzal guatémaltèque", c:"GTQ", r:"7,6549 GTQ", s:"AllRatesToday, 25/12/2026"},
+  {y:1925, n:"Tugrik mongol", c:"MNT", r:"3623,09 MNT", s:"AllRatesToday, 25/12/2026"},
+  {y:1926, n:"Lek albanais", c:"ALL", r:"83,7978 ALL", s:"AllRatesToday, 25/12/2026"},
+  {y:1932, n:"Lempira hondurien", c:"HNL", r:"26,8452 HNL", s:"AllRatesToday, 25/12/2026"},
+  {y:1932, n:"Dinar irakien", c:"IQD", r:"1515,76 IQD", s:"AllRatesToday, 25/12/2026"},
+  {y:1932, n:"Rial iranien", c:"IRR", r:"2 032 334 IRR", s:"Investing.com, 29/12/2026"},
+  {y:1932, n:"Roupie népalaise", c:"NPR", r:"—", s:"Non listé (parité INR probable)"},
+  {y:1932, n:"Riyal saoudien", c:"SAR", r:"3,7515 SAR", s:"AllRatesToday, 25/12/2026"},
+  {y:1934, n:"Livre de Gibraltar", c:"GIP", r:"0,7832 GIP", s:"AllRatesToday, 25/12/2026"},
+  {y:1937, n:"Peso dominicain", c:"DOP", r:"60,7140 DOP", s:"AllRatesToday, 25/12/2026"},
+  {y:1939, n:"Livre libanaise", c:"LBP", r:"89551,26 LBP", s:"AllRatesToday, 25/12/2026"},
+  {y:1943, n:"Guarani paraguayen", c:"PYG", r:"6189,21 PYG", s:"AllRatesToday, 25/12/2026"},
+  {y:1944, n:"Dollar libérien", c:"LRD", r:"161,3153 LRD", s:"AllRatesToday, 25/12/2026"},
+  {y:1945, n:"Birr éthiopien", c:"ETB", r:"161,5344 ETB", s:"AllRatesToday, 25/12/2026"},
+  {y:1945, n:"Franc CFA d’Afrique centrale", c:"XAF", r:"613,8039 XAF", s:"AllRatesToday, 25/12/2026"},
+  {y:1945, n:"Franc CFA d’Afrique de l’Ouest", c:"XOF", r:"613,8006 XOF", s:"AllRatesToday, 25/12/2026"},
+
+  {y:1946, n:"Forint hongrois", c:"HUF", r:"343,1750 HUF", s:"AllRatesToday, 25/12/2026"},
+  {y:1946, n:"Rupiah indonésienne", c:"IDR", r:"18425,65 IDR", s:"AllRatesToday, 25/12/2026"},
+  {y:1946, n:"Dong vietnamien", c:"VND", r:"26031,66 VND", s:"AllRatesToday, 25/12/2026"},
+  {y:1947, n:"Won nord-coréen", c:"KPW", r:"900,0000 KPW", s:"Wise, 2026"},
+  {y:1947, n:"Rufiyaa maldivien", c:"MVR", r:"15,4387 MVR", s:"AllRatesToday, 25/12/2026"},
+  {y:1948, n:"Yuan chinois", c:"CNY", r:"6,7013 CNY", s:"AllRatesToday, 25/12/2026"},
+  {y:1948, n:"Roupie pakistanaise", c:"PKR", r:"276,5823 PKR", s:"AllRatesToday, 25/12/2026"},
+  {y:1949, n:"Franc djiboutien", c:"DJF", r:"177,9364 DJF", s:"AllRatesToday, 25/12/2026"},
+  {y:1949, n:"Dinar jordanien", c:"JOD", r:"0,70900 JOD", s:"AllRatesToday, 25/12/2026"},
+  {y:1949, n:"Peso philippin", c:"PHP", r:"64,1907 PHP", s:"AllRatesToday, 25/12/2026"},
+  {y:1949, n:"Dollar taïwanais", c:"TWD", r:"33,0633 TWD", s:"AllRatesToday, 25/12/2026"},
+  {y:1952, n:"Kyat birman", c:"MMK", r:"2100,00 MMK", s:"AllRatesToday, 25/12/2026"},
+  {y:1955, n:"Kip laotien", c:"LAK", r:"22609,53 LAK", s:"AllRatesToday, 25/12/2026"},
+  {y:1958, n:"Dinar tunisien", c:"TND", r:"3,1073 TND", s:"AllRatesToday, 25/12/2026"},
+  {y:1960, n:"Dirham marocain", c:"MAD", r:"10,3048 MAD", s:"AllRatesToday, 25/12/2026"},
+  {y:1961, n:"Dinar koweïtien", c:"KWD", r:"0,31015 KWD", s:"AllRatesToday, 25/12/2026"},
+  {y:1961, n:"Rand sud-africain", c:"ZAR", r:"17,7567 ZAR", s:"AllRatesToday, 25/12/2026"},
+  {y:1962, n:"Won sud-coréen", c:"KRW", r:"1336,64 KRW", s:"AllRatesToday, 25/12/2026"},
+  {y:1964, n:"Franc burundais", c:"BIF", r:"3007,96 BIF", s:"AllRatesToday, 25/12/2026"},
+  {y:1964, n:"Dinar algérien", c:"DZD", r:"140,1139 DZD", s:"AllRatesToday, 25/12/2026"},
+  {y:1964, n:"Franc comorien", c:"KMF", r:"461,5310 KMF", s:"AllRatesToday, 25/12/2026"},
+  {y:1964, n:"Franc rwandais", c:"RWF", r:"1478,10 RWF", s:"AllRatesToday, 25/12/2026"},
+  {y:1964, n:"Dollar de Trinité-et-Tobago", c:"TTD", r:"6,7582 TTD", s:"AllRatesToday, 25/12/2026"},
+  {y:1965, n:"Dinar bahreïni", c:"BHD", r:"0,37703 BHD", s:"AllRatesToday, 25/12/2026"},
+  {y:1966, n:"Dollar australien", c:"AUD", r:"1,5355 AUD", s:"AllRatesToday, 25/12/2026"},
+  {y:1966, n:"Dollar des Bahamas", c:"BSD", r:"1,0000 BSD", s:"Parité 1:1 avec USD"},
+  {y:1966, n:"Dollar guyanais", c:"GYD", r:"209,3462 GYD", s:"AllRatesToday, 25/12/2026"},
+  {y:1966, n:"Shilling kényan", c:"KES", r:"130,0953 KES", s:"AllRatesToday, 25/12/2026"},
+  {y:1966, n:"Loti lesothan", c:"LSL", r:"17,7503 LSL", s:"AllRatesToday, 25/12/2026"},
+  {y:1966, n:"Shilling tanzanien", c:"TZS", r:"2797,41 TZS", s:"AllRatesToday, 25/12/2026"},
+  {y:1966, n:"Shilling ougandais", c:"UGX", r:"4325,48 UGX", s:"AllRatesToday, 25/12/2026"},
+  {y:1967, n:"Dollar de Brunei", c:"BND", r:"1,2992 BND", s:"AllRatesToday, 25/12/2026"},
+  {y:1967, n:"Ringgit malaisien", c:"MYR", r:"4,0810 MYR", s:"Fed G.5, nov. 2026"},
+  {y:1967, n:"Dollar néo-zélandais", c:"NZD", r:"0,5549 NZD", s:"Fed G.5, nov. 2026"},
+  {y:1967, n:"Dollar de Singapour", c:"SGD", r:"1,3008 SGD", s:"AllRatesToday, 25/12/2026"},
+  {y:1967, n:"Pa’anga tongien", c:"TOP", r:"2,4612 TOP", s:"AllRatesToday, 25/12/2026"},
+  {y:1967, n:"Tala samoan", c:"WST", r:"2,8480 WST", s:"AllRatesToday, 25/12/2026"},
+  {y:1969, n:"Dollar fidjien", c:"FJD", r:"2,3269 FJD", s:"AllRatesToday, 25/12/2026"},
+  {y:1970, n:"Dollar bermudien", c:"BMD", r:"1,0000 BMD", s:"Parité 1:1 avec USD"},
+
+  {y:1971, n:"Dalasi gambien", c:"GMD", r:"74,1475 GMD", s:"AllRatesToday, 25/12/2026"},
+  {y:1971, n:"Dinar libyen", c:"LYD", r:"6,5430 LYD", s:"AllRatesToday, 25/12/2026"},
+  {y:1971, n:"Kwacha malawien", c:"MWK", r:"1733,14 MWK", s:"AllRatesToday, 25/12/2026"},
+  {y:1972, n:"Taka bangladais", c:"BDT", r:"124,9256 BDT", s:"AllRatesToday, 25/12/2026"},
+  {y:1972, n:"Roupie sri-lankaise", c:"LKR", r:"333,4409 LKR", s:"AllRatesToday, 25/12/2026"},
+  {y:1973, n:"Dirham des Émirats", c:"AED", r:"3,6729 AED", s:"AllRatesToday, 25/12/2026"},
+  {y:1973, n:"Dollar de la Barbade", c:"BBD", r:"2,0018 BBD", s:"AllRatesToday, 25/12/2026"},
+  {y:1973, n:"Dollar de Belize", c:"BZD", r:"2,0050 BZD", s:"AllRatesToday, 25/12/2026"},
+  {y:1973, n:"Naira nigérian", c:"NGN", r:"1336,64 NGN", s:"Approx. BAD / AllRatesToday"},
+  {y:1973, n:"Rial omanais", c:"OMR", r:"0,3845 OMR", s:"Parité officielle (1 OMR = 2,6008 USD)"},
+  {y:1973, n:"Riyal qatari", c:"QAR", r:"3,6450 QAR", s:"AllRatesToday, 25/12/2026"},
+  {y:1974, n:"Ngultrum bhoutanais", c:"BTN", r:"92,8943 BTN", s:"AllRatesToday, 25/12/2026"},
+  {y:1974, n:"Lilangeni eswatinien", c:"SZL", r:"17,7504 SZL", s:"AllRatesToday, 25/12/2026"},
+  {y:1975, n:"Peso chilien", c:"CLP", r:"1016,19 CLP", s:"AllRatesToday, 25/12/2026"},
+  {y:1975, n:"Kina papouan", c:"PGK", r:"—", s:"Non listé"},
+  {y:1976, n:"Pula botswanais", c:"BWP", r:"14,3972 BWP", s:"AllRatesToday, 25/12/2026"},
+  {y:1976, n:"Livre de Sainte-Hélène", c:"SHP", r:"—", s:"Non listé (parité GBP probable)"},
+  {y:1977, n:"Kwanza angolais", c:"AOA", r:"920,1780 AOA", s:"AllRatesToday, 25/12/2026"},
+  {y:1977, n:"Escudo du Cap-Vert", c:"CVE", r:"103,1267 CVE", s:"AllRatesToday, 25/12/2026"},
+  {y:1977, n:"Dollar des Îles Salomon", c:"SBD", r:"8,2169 SBD", s:"AllRatesToday, 25/12/2026"},
+  {y:1980, n:"Riel cambodgien", c:"KHR", r:"4078,14 KHR", s:"AllRatesToday, 25/12/2026"},
+  {y:1980, n:"Metical mozambicain", c:"MZN", r:"—", s:"Non listé directement (approx. BAD)"},
+  {y:1981, n:"Couronne islandaise", c:"ISK", r:"127,1455 ISK", s:"AllRatesToday, 25/12/2026"},
+  {y:1981, n:"Vatu vanuatuan", c:"VUV", r:"122,8054 VUV", s:"AllRatesToday, 25/12/2026"},
+  {y:1983, n:"Ariary malgache", c:"MGA", r:"4625,76 MGA", s:"AllRatesToday, 25/12/2026"},
+  {y:1985, n:"Franc guinéen", c:"GNF", r:"8943,38 GNF", s:"AllRatesToday, 25/12/2026"},
+  {y:1985, n:"Shekel israélien", c:"ILS", r:"3,3080 ILS", s:"AllRatesToday, 25/12/2026"},
+  {y:1986, n:"Florin arubain", c:"AWG", r:"1,7900 AWG", s:"AllRatesToday, 25/12/2026"},
+  {y:1987, n:"Boliviano", c:"BOB", r:"11,6800 BOB", s:"AllRatesToday, 25/12/2026"},
+  {y:1990, n:"Rial yéménite", c:"YER", r:"236,3865 YER", s:"AllRatesToday, 25/12/2026"},
+
+  {y:1991, n:"Sol péruvien", c:"PEN", r:"3,37 PEN", s:"IndexBox/IMF, sept. 2026"},
+  {y:1992, n:"Denar macédonien", c:"MKD", r:"57,6453 MKD", s:"AllRatesToday, 25/12/2026"},
+  {y:1993, n:"Dram arménien", c:"AMD", r:"357,1899 AMD", s:"AllRatesToday, 25/12/2026"},
+  {y:1993, n:"Couronne tchèque", c:"CZK", r:"22,9055 CZK", s:"AllRatesToday, 25/12/2026"},
+  {y:1993, n:"Som kirghiz", c:"KGS", r:"87,4539 KGS", s:"AllRatesToday, 25/12/2026"},
+  {y:1993, n:"Tenge kazakh", c:"KZT", r:"460,6607 KZT", s:"AllRatesToday, 25/12/2026"},
+  {y:1993, n:"Leu moldave", c:"MDL", r:"18,7690 MDL", s:"AllRatesToday, 25/12/2026"},
+  {y:1993, n:"Peso mexicain", c:"MXN", r:"19,9454 MXN", s:"AllRatesToday, 25/12/2026"},
+  {y:1993, n:"Dollar namibien", c:"NAD", r:"17,7503 NAD", s:"AllRatesToday (parité LSL)"},
+  {y:1993, n:"Peso uruguayen", c:"UYU", r:"41,3652 UYU", s:"AllRatesToday, 25/12/2026"},
+  {y:1994, n:"Real brésilien", c:"BRL", r:"5,6520 BRL", s:"AllRatesToday, 25/12/2026"},
+  {y:1994, n:"Sum ouzbek", c:"UZS", r:"12072,56 UZS", s:"AllRatesToday, 25/12/2026"},
+  {y:1995, n:"Lari géorgien", c:"GEL", r:"2,5843 GEL", s:"AllRatesToday, 25/12/2026"},
+  {y:1995, n:"Zloty polonais", c:"PLN", r:"4,1495 PLN", s:"AllRatesToday, 25/12/2026"},
+  {y:1996, n:"Hryvnia ukrainienne", c:"UAH", r:"44,9813 UAH", s:"AllRatesToday, 25/12/2026"},
+  {y:1997, n:"Nakfa érythréen", c:"ERN", r:"15,0758 ERN", s:"AllRatesToday, 25/12/2026"},
+  {y:1998, n:"Mark convertible", c:"BAM", r:"1,8307 BAM", s:"AllRatesToday, 25/12/2026"},
+  {y:1998, n:"Franc congolais", c:"CDF", r:"2288,83 CDF", s:"AllRatesToday, 25/12/2026"},
+  {y:1998, n:"Rouble russe", c:"RUB", r:"82,3339 RUB", s:"AllRatesToday, 25/12/2026"},
+  {y:1999, n:"Euro", c:"EUR", r:"0,9359 EUR", s:"AllRatesToday, 25/12/2026"},
+  {y:2000, n:"Somoni tadjik", c:"TJS", r:"9,2561 TJS", s:"AllRatesToday, 25/12/2026"},
+  {y:2002, n:"Afghani", c:"AFN", r:"67,1947 AFN", s:"AllRatesToday, 25/12/2026"},
+  {y:2003, n:"Dinar serbe", c:"RSD", r:"110,2639 RSD", s:"AllRatesToday, 25/12/2026"},
+  {y:2005, n:"Nouveau leu roumain", c:"RON", r:"5,0064 RON", s:"AllRatesToday, 25/12/2026"},
+  {y:2005, n:"Livre turque", c:"TRY", r:"51,5773 TRY", s:"AllRatesToday, 25/12/2026"},
+  {y:2006, n:"Manat azerbaïdjanais", c:"AZN", r:"1,7000 AZN", s:"AllRatesToday, 25/12/2026"},
+  {y:2007, n:"Cedi ghanéen", c:"GHS", r:"11,9863 GHS", s:"AllRatesToday, 25/12/2026"},
+  {y:2007, n:"Livre soudanaise", c:"SDG", r:"600,1798 SDG", s:"AllRatesToday, 25/12/2026"},
+  {y:2009, n:"Manat turkmène", c:"TMT", r:"3,5000 TMT", s:"AllRatesToday, 25/12/2026"},
+  {y:2009, n:"Dollar zimbabwéen", c:"ZWL", r:"—", s:"Non listé (monnaie suspendue)"},
+
+  {y:2011, n:"Livre sud-soudanaise", c:"SSP", r:"—", s:"Non listé"},
+  {y:2013, n:"Kwacha zambien", c:"ZMW", r:"22,7265 ZMW", s:"AllRatesToday, 25/12/2026"},
+  {y:2016, n:"Rouble biélorusse", c:"BYN", r:"3,0089 BYN", s:"AllRatesToday, 25/12/2026"},
+  {y:2018, n:"Ouguiya mauritanien", c:"MRU", r:"40,8994 MRU", s:"AllRatesToday, 25/12/2026"},
+  {y:2018, n:"Bolivar vénézuélien", c:"VES", r:"946,5964 VES", s:"AllRatesToday, 25/12/2026"},
+  {y:2022, n:"Leone sierra-léonais", c:"SLE", r:"23,5802 SLE", s:"AllRatesToday, 25/12/2026"}
+];
+
+/* ============================================================
+   ÈRES CHRONOLOGIQUES
+   ============================================================ */
+const ERAS = [
+  {id:"e1", min:0,    max:1899, label:"Avant 1900",      desc:"Origines",                       cls:"seg-e1"},
+  {id:"e2", min:1900, max:1945, label:"1900–1945",       desc:"Ère coloniale et entre-deux-guerres", cls:"seg-e2"},
+  {id:"e3", min:1946, max:1970, label:"1946–1970",       desc:"Décolonisation",                 cls:"seg-e3"},
+  {id:"e4", min:1971, max:1990, label:"1971–1990",       desc:"Flottement des monnaies",        cls:"seg-e4"},
+  {id:"e5", min:1991, max:2010, label:"1991–2010",       desc:"Émergence et refondations",      cls:"seg-e5"},
+  {id:"e6", min:2011, max:9999, label:"2011 à aujourd’hui", desc:"Monnaies récentes",          cls:"seg-e6"}
+];
+
+function getEra(y) {
+  for (var i = 0; i < ERAS.length; i++) {
+    if (y >= ERAS[i].min && y <= ERAS[i].max) return ERAS[i];
+  }
+  return ERAS[ERAS.length - 1];
+}
+
+/* ============================================================
+   ÉTAT
+   ============================================================ */
+var sortMode = "asc";
+var eraFilter = null;
+var searchTerm = "";
+
+/* ============================================================
+   RENDU
+   ============================================================ */
+function render() {
+  var tbody = document.getElementById("corps");
+  tbody.innerHTML = "";
+
+  var list = CURRENCIES.filter(function (c) {
+    if (eraFilter && getEra(c.y).id !== eraFilter) return false;
+    if (searchTerm) {
+      var s = searchTerm.toUpperCase();
+      var hay = (c.n + " " + c.c + " " + c.y).toUpperCase();
+      if (hay.indexOf(s) === -1) return false;
+    }
+    return true;
+  });
+
+  // Tri
+  if (sortMode === "asc") {
+    list.sort(function (a, b) { return a.y - b.y || a.n.localeCompare(b.n, "fr"); });
+  } else if (sortMode === "desc") {
+    list.sort(function (a, b) { return b.y - a.y || a.n.localeCompare(b.n, "fr"); });
+  } else if (sortMode === "az") {
+    list.sort(function (a, b) { return a.n.localeCompare(b.n, "fr"); });
+  } else if (sortMode === "za") {
+    list.sort(function (a, b) { return b.n.localeCompare(a.n, "fr"); });
+  } else if (sortMode === "code") {
+    list.sort(function (a, b) { return a.c.localeCompare(b.c); });
+  }
+
+  var grouped = (sortMode === "asc" || sortMode === "desc");
+  var lastEra = null;
+
+  if (list.length === 0) {
+    var trVide = document.createElement("tr");
+    trVide.innerHTML = '<td colspan="5" class="vide">Aucune monnaie ne correspond à votre recherche.</td>';
+    tbody.appendChild(trVide);
+  } else {
+    list.forEach(function (c) {
+      if (grouped) {
+        var era = getEra(c.y);
+        if (era.id !== lastEra) {
+          var count = list.filter(function (x) { return getEra(x.y).id === era.id; }).length;
+          var trG = document.createElement("tr");
+          trG.className = "groupe";
+          trG.innerHTML = '<td colspan="5">' + era.label + " — " + era.desc +
+                          '<span class="gcount">(' + count + " monnaie" + (count > 1 ? "s" : "") + ")</span></td>";
+          tbody.appendChild(trG);
+          lastEra = era.id;
+        }
+      }
+      tbody.appendChild(makeRow(c));
+    });
+  }
+
+  document.getElementById("compteur").textContent =
+    list.length + " monnaie(s) affichée(s) sur " + CURRENCIES.length;
+}
+
+function makeRow(c) {
+  var tr = document.createElement("tr");
+  var missing = (c.r === "—");
+  tr.innerHTML =
+    '<td class="annee"><span class="badge">' + c.y + "</span></td>" +
+    "<td>" + c.n + "</td>" +
+    '<td><span class="code">' + c.c + "</span></td>" +
+    '<td class="taux' + (missing ? " missing" : "") + '">' + (missing ? "—" : c.r) + "</td>" +
+    '<td class="src">' + c.s + "</td>";
+  return tr;
+}
+
+/* ============================================================
+   FRISE CHRONOLOGIQUE
+   ============================================================ */
+function buildTimeline() {
+  var frise = document.getElementById("frise");
+  frise.innerHTML = "";
+
+  ERAS.forEach(function (era) {
+    var count = CURRENCIES.filter(function (c) { return getEra(c.y).id === era.id; }).length;
+    var btn = document.createElement("button");
+    btn.className = "seg " + era.cls + (eraFilter === era.id ? " actif" : "");
+    btn.style.flex = String(count + 2);
+    btn.title = era.desc + " — cliquer pour filtrer";
+    btn.innerHTML = '<span class="seg-label">' + era.label + "</span>" +
+                    '<span class="seg-count">' + count + " monnaies</span>";
+    btn.addEventListener("click", function () {
+      eraFilter = (eraFilter === era.id) ? null : era.id;
+      buildTimeline();
+      render();
+    });
+    frise.appendChild(btn);
+  });
+}
+
+/* ============================================================
+   ÉVÉNEMENTS
+   ============================================================ */
+document.getElementById("searchInput").addEventListener("input", function (e) {
+  searchTerm = e.target.value;
+  render();
+});
+
+document.getElementById("tri").addEventListener("change", function (e) {
+  sortMode = e.target.value;
+  render();
+});
+
+document.getElementById("reset").addEventListener("click", function () {
+  searchTerm = "";
+  eraFilter = null;
+  sortMode = "asc";
+  document.getElementById("searchInput").value = "";
+  document.getElementById("tri").value = "asc";
+  buildTimeline();
+  render();
+});
+
+/* ============================================================
+   INITIALISATION
+   ============================================================ */
+buildTimeline();
+render();
+</script>
+
+</body>
+</html>
